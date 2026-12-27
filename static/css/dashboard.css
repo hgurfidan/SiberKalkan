@@ -1,0 +1,453 @@
+/* ==========================================================================
+   Siber Kalkan — İkinci Ekran Canlı Fuar İstatistik Panosu (100vh TV Kiosk)
+   Tamamen saf CSS, internetsiz ortam için sıfır harici bağımlılık.
+   ========================================================================== */
+
+:root {
+  --tv-bg: #060b16;
+  --tv-panel: #0f172a;
+  --tv-panel-elevated: #162137;
+  --tv-border: #1e293b;
+  --tv-border-strong: #334155;
+
+  --tv-text: #f8fafc;
+  --tv-text-secondary: #cbd5e1;
+  --tv-text-muted: #94a3b8;
+
+  --tv-cyan: #38bdf8;
+  --tv-green: #22c55e;
+  --tv-amber: #f59e0b;
+  --tv-red: #ef4444;
+  --tv-red-soft: rgba(239, 68, 68, 0.16);
+
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--tv-bg);
+  color: var(--tv-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Ana 100vh Tam Ekran Düzeni
+   ========================================================================== */
+
+.tv-board {
+  width: 100%;
+  height: 100vh;
+  padding: clamp(16px, 2vh, 28px) clamp(20px, 2.5vw, 40px);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: clamp(16px, 2vh, 24px);
+}
+
+/* ==========================================================================
+   1. Üst Başlık & CANLI Göstergesi
+   ========================================================================== */
+
+.tv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: clamp(12px, 1.5vh, 18px);
+  border-bottom: 1px solid var(--tv-border);
+}
+
+.tv-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.tv-brand-icon {
+  width: clamp(28px, 3vh, 38px);
+  height: clamp(28px, 3vh, 38px);
+  color: var(--tv-cyan);
+  flex-shrink: 0;
+}
+
+.tv-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--tv-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tv-live-group {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-shrink: 0;
+}
+
+.tv-updated {
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 1.1vw, 1.05rem);
+  color: var(--tv-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background-color: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.9rem, 1.15vw, 1.08rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #4ade80;
+}
+
+.live-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: var(--tv-green);
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.75);
+  animation: livePulse 1.6s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+  }
+}
+
+/* ==========================================================================
+   Ana Grid: Üstte 2 Blok (KPI + Rozetler), Altta Geniş Blok (İlk 3 Tuzak)
+   ========================================================================== */
+
+.tv-grid {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  grid-template-rows: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(16px, 2vh, 24px);
+}
+
+.tv-panel {
+  background-color: var(--tv-panel);
+  border: 1px solid var(--tv-border);
+  border-radius: 16px;
+  padding: clamp(18px, 2.2vh, 28px);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: clamp(12px, 1.8vh, 20px);
+}
+
+.panel-title {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  font-weight: 700;
+  color: var(--tv-text);
+}
+
+.panel-hint {
+  font-size: clamp(0.85rem, 1.05vw, 1rem);
+  color: var(--tv-text-muted);
+}
+
+/* ==========================================================================
+   2. Sol Üst: Büyük Sayısal KPI Kartları
+   ========================================================================== */
+
+.kpi-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.kpi-card {
+  background-color: var(--tv-panel);
+  border: 1px solid var(--tv-border);
+  border-radius: 16px;
+  padding: clamp(20px, 2.6vh, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpi-card-accent {
+  background: linear-gradient(150deg, #0f172a 0%, #102a43 100%);
+  border-color: #1e3a5f;
+}
+
+.kpi-label {
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  font-weight: 600;
+  color: var(--tv-text-secondary);
+}
+
+.kpi-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(3rem, 5.8vw, 5.2rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--tv-text);
+  margin: 8px 0;
+}
+
+.kpi-card-accent .kpi-value {
+  color: var(--tv-cyan);
+}
+
+.kpi-note {
+  font-size: clamp(0.85rem, 1vw, 0.98rem);
+  color: var(--tv-text-muted);
+}
+
+/* ==========================================================================
+   3. Sağ Üst: Rozet Dağılımı
+   ========================================================================== */
+
+.badge-bars {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: clamp(12px, 1.6vh, 18px);
+}
+
+.badge-row {
+  display: grid;
+  gap: 8px;
+}
+
+.badge-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.badge-name {
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  font-weight: 700;
+}
+
+.badge-detective { color: #4ade80; }
+.badge-careful { color: #38bdf8; }
+.badge-rookie { color: #fbbf24; }
+
+.badge-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+  color: var(--tv-text-secondary);
+}
+
+.bar-track {
+  width: 100%;
+  height: clamp(14px, 2vh, 20px);
+  background-color: var(--tv-panel-elevated);
+  border: 1px solid var(--tv-border-strong);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  transition: width 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bar-detective { background-color: var(--tv-green); }
+.bar-careful { background-color: var(--tv-cyan); }
+.bar-rookie { background-color: var(--tv-amber); }
+
+/* ==========================================================================
+   4. Alt Geniş Blok: En Çok Düşülen 3 Tuzak
+   ========================================================================== */
+
+.traps-panel {
+  grid-column: 1 / -1;
+}
+
+.traps-empty-state {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+  color: var(--tv-text-muted);
+  background-color: rgba(15, 23, 42, 0.55);
+  border: 1px dashed var(--tv-border-strong);
+  border-radius: 12px;
+}
+
+.traps-list {
+  flex: 1;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vh, 16px);
+  min-height: 0;
+}
+
+.trap-item {
+  background-color: var(--tv-panel-elevated);
+  border: 1px solid var(--tv-border-strong);
+  border-radius: 12px;
+  padding: clamp(12px, 1.6vh, 18px) clamp(16px, 2vw, 24px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(8px, 1.1vh, 12px);
+}
+
+.trap-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.trap-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+
+.trap-rank {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  font-weight: 800;
+  color: #f87171;
+  flex-shrink: 0;
+}
+
+.trap-title {
+  font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+  font-weight: 700;
+  color: var(--tv-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trap-category {
+  font-size: clamp(0.85rem, 1.05vw, 0.98rem);
+  font-weight: 600;
+  color: var(--tv-text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.trap-rate-group {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.trap-attempts {
+  font-size: clamp(0.85rem, 1.05vw, 0.98rem);
+  color: var(--tv-text-muted);
+}
+
+.trap-rate {
+  font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+  font-weight: 800;
+  color: #f87171;
+}
+
+.trap-bar-track {
+  width: 100%;
+  height: clamp(12px, 1.7vh, 16px);
+  background-color: var(--tv-red-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.trap-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #dc2626 0%, #ef4444 100%);
+  border-radius: 999px;
+  transition: width 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 960px) {
+  html,
+  body {
+    height: auto;
+    overflow: auto;
+  }
+
+  .tv-board {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .tv-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .kpi-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot {
+    animation: none;
+  }
+
+  .bar-fill,
+  .trap-bar-fill {
+    transition: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Siber Kalkan — Siber Güvenlik Farkındalık Atölyesi",
+  "description": "Lise öğrencileri için oltalama (phishing), klonlanmış web siteleri ve güvenli parola farkındalığı etkileşimli bilim fuarı eğitim uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

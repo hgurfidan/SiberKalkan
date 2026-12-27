@@ -1,0 +1,169 @@
+[
+  {
+    "id": 1,
+    "category": "email",
+    "title": "HızlıKargo: Acil Adres Onayı ve Ek Ücret Talebi",
+    "is_safe": false,
+    "content": {
+      "sender": "bildirim@hizli-kargo-destek.xyz",
+      "subject": "ACİL: Paketiniz gümrükte bekletiliyor! 2 saat içinde onaylayın",
+      "body": "Sayın Müşterimiz, adınıza kayıtlı HK-84920 numaralı kargonuz eksik adres bilgisi nedeniyle teslim edilemedi. 2 saat içinde 45 TL işlem ücretini kartınızla ödemezseniz paketiniz iade edilecektir.",
+      "link_text": "Adresimi Güncelle ve Ödeme Yap",
+      "actual_url": "http://hizli-kargo-odeme-merkezi.xyz/kart-dogrula"
+    },
+    "clue": "Gönderici adresinin '.xyz' uzantısına, gerçek bağlantının şifresiz (HTTP) olmasına ve oluşturulan '2 saat içinde' aciliyet baskısına dikkat et.",
+    "explanation": "Bu bir oltalama (phishing) e-postasıdır. Saldırganlar kurbanı düşünmeden hareket etmeye zorlamak için kısa süre sınırları koyar ve resmi olmayan '.xyz' gibi alan adları üzerinden kart bilgisi toplar. Kurumsal kargo firmaları e-posta bağlantısı yoluyla acil kart ödemesi talep etmez."
+  },
+  {
+    "id": 2,
+    "category": "email",
+    "title": "GüvenBank: Hesap Kısıtlama ve Şifre Doğrulama",
+    "is_safe": false,
+    "content": {
+      "sender": "guvenlik@guvenbannk-tr.com",
+      "subject": "Hesabınız şüpheli işlem nedeniyle kısıtlandı",
+      "body": "Değerli Kullanıcımız, GüvenBank hesabınızda olağan dışı bir giriş tespit edildi. Hesabınızın kalıcı olarak kapatılmaması için aşağıdaki bağlantıdan kimlik numaranızı ve internet bankacılığı şifrenizi hemen doğrulayın.",
+      "link_text": "https://www.guvenbank.com.tr/giris",
+      "actual_url": "https://guvenbannk-tr.com/login-verify"
+    },
+    "clue": "Bağlantının görünen metni resmi site gibi dursa da gerçek URL ve gönderici adresindeki çift 'n' harfine (guvenbannk-tr.com) dikkat et.",
+    "explanation": "Bu e-posta, yazım benzerliği (typosquatting) kullanılarak hazırlanmış tehlikeli bir oltalama saldırısıdır. Görünen bağlantı metni güvenilir gibi görünse de tıklandığında kullanıcıyı sahte bir alan adına yönlendirmektedir. Hiçbir banka e-posta bağlantısı üzerinden şifre doğrulaması istemez."
+  },
+  {
+    "id": 3,
+    "category": "email",
+    "title": "OkulNet: 2. Dönem Ortak Sınav Takvimi Duyurusu",
+    "is_safe": true,
+    "content": {
+      "sender": "duyuru@okulnet.edu.tr",
+      "subject": "2. Dönem Ortak Sınav Takvimi Yayınlandı",
+      "body": "Sevgili Öğrenciler, 2. dönem ortak sınav tarihleri ve salon listeleri OkulNet öğrenci portalında yayınlanmıştır. Herhangi bir kişisel bilgi veya şifre paylaşımı gerekmeden duyurular sekmesinden takvimi inceleyebilirsiniz.",
+      "link_text": "OkulNet Duyurular Sayfasına Git",
+      "actual_url": "https://okulnet.edu.tr/duyurular/sinav-takvimi"
+    },
+    "clue": "Göndericinin resmi eğitim uzantısını (.edu.tr), bağlantının aynı alan adına HTTPS ile gitmesini ve kişisel bilgi istenmemesini kontrol et.",
+    "explanation": "Bu e-posta güvenlidir çünkü resmi '.edu.tr' alan adından gönderilmiştir ve gerçek bağlantı da birebir aynı güvenli adrese yönlenmektedir. Mesajda korkutucu veya acele ettirici bir dil kullanılmamış, parola ya da ödeme bilgisi talep edilmemiştir. Yine de portal adresini tarayıcıya elle yazarak girmek her zaman iyi bir alışkanlıktır."
+  },
+  {
+    "id": 4,
+    "category": "email",
+    "title": "OyunEvreni: Ücretsiz 10.000 Elmas Çekiliş Ödülü",
+    "is_safe": false,
+    "content": {
+      "sender": "odul-dagitim@oyunevreni-hediye.net",
+      "subject": "Tebrikler! 10.000 Ücretsiz Elmas Kazandınız!",
+      "body": "Tebrikler! Çekilişimizde büyük ödülü kazandınız. 10.000 elmasın hesabınıza anında aktarılması için kullanıcı adınızı, oyun parolanızı ve e-posta şifrenizi aşağıdaki hediye formuna girmeniz yeterlidir.",
+      "link_text": "Ödülümü Hemen Hesabıma Aktar",
+      "actual_url": "http://bedava-elmas-oyunevreni.net/hesap-al"
+    },
+    "clue": "Gerçek olamayacak kadar cazip 'ücretsiz ödül' vaadine, resmi olmayan alan adına ve oyun parolanın açıkça istenmesine dikkat et.",
+    "explanation": "Bu mesaj, oyun hesaplarını ele geçirmeyi amaçlayan bir oltalama e-postasıdır. Saldırganlar özellikle genç kullanıcıları hedef almak için ücretsiz oyun içi para ve çekiliş vaatlerini yem olarak kullanır. Hiçbir resmi oyun platformu ödül göndermek için kullanıcı parolanı veya e-posta şifreni istemez."
+  },
+  {
+    "id": 5,
+    "category": "email",
+    "title": "KitapKulübü: Ödünç Kitap İade Tarihi Hatırlatması",
+    "is_safe": true,
+    "content": {
+      "sender": "kutuphane@kitapkulubu.org",
+      "subject": "Ödünç aldığınız kitabın iade tarihi yaklaşıyor",
+      "body": "Merhaba, kütüphanemizden ödünç aldığınız 'Bilim Tarihi Notları' adlı kitabın iade tarihine 3 gün kalmıştır. Süreyi uzatmak isterseniz KitapKulübü hesabınıza giriş yaparak 'Ödünçlerim' bölümünden işlem yapabilirsiniz.",
+      "link_text": "KitapKulübü Ödünçlerim Sayfası",
+      "actual_url": "https://kitapkulubu.org/hesabim/odunclerim"
+    },
+    "clue": "Gönderici adresi ile gerçek bağlantı alan adının tamamen tutarlı olmasına, HTTPS kullanımına ve e-postada hassas veri istenmemesine dikkat et.",
+    "explanation": "Bu e-posta standart ve güvenli bir bilgilendirme mesajıdır. Gönderici alan adı ile bağlantının hedef adresi (kitapkulubu.org) birebir eşleşmekte ve güvenli HTTPS protokolü kullanılmaktadır. Tehdit, aşırı aciliyet veya e-posta üzerinden şifre talep etme gibi oltalama belirtileri bulunmamaktadır."
+  },
+  {
+    "id": 6,
+    "category": "website",
+    "title": "GüvenBank Klon Bireysel Giriş Ekranı",
+    "is_safe": false,
+    "content": {
+      "url": "http://guvenbank.com.tr.giris-dogrula.co/bireysel",
+      "has_https": false,
+      "page_title": "GüvenBank - Bireysel İnternet Şubesi",
+      "description": "Sayfa tasarımı GüvenBank'ın gerçek giriş ekranıyla birebir aynı görünüyor. Müşteri numarası, parola ve SMS doğrulama kodunun aynı anda girilmesini isteyen bir form bulunuyor; ancak tarayıcı adres çubuğunda 'Güvenli Değil' uyarısı yer alıyor."
+    },
+    "clue": "URL'deki gerçek ana alan adının 'giris-dogrula.co' olmasına ve bağlantının HTTPS yerine şifresiz HTTP kullanmasına dikkat et.",
+    "explanation": "Bu web sitesi klonlanmış sahte bir bankacılık sayfasıdır. Saldırganlar kullanıcıyı yanıltmak için 'guvenbank.com.tr' ifadesini yalnızca bir alt alan adı (subdomain) olarak eklemiş, siteyi ise 'giris-dogrula.co' üzerinde barındırmıştır. Ayrıca HTTPS şifrelemesinin olmaması, girilen bilgilerin doğrudan saldırganlara iletileceğini gösterir."
+  },
+  {
+    "id": 7,
+    "category": "website",
+    "title": "OkulNet Resmi Öğrenci Bilgi Sistemi",
+    "is_safe": true,
+    "content": {
+      "url": "https://giris.okulnet.edu.tr/ogrenci",
+      "has_https": true,
+      "page_title": "OkulNet | Öğrenci Bilgi Sistemi",
+      "description": "Tarayıcı adres çubuğunda kilit simgesi görünüyor ve SSL sertifikası OkulNet Eğitim Kurumu adına kayıtlı. Sayfada yalnızca öğrenci numarası ile parola isteniyor ve iki adımlı doğrulama seçeneği sunuluyor."
+    },
+    "clue": "Ana alan adının doğru şekilde 'okulnet.edu.tr' ile bitmesini, 'giris.' alt alan adının doğru hiyerarşide olmasını ve geçerli HTTPS bağlantısını kontrol et.",
+    "explanation": "Bu web sitesi güvenlidir. URL incelendiğinde 'giris' bölümünün resmi 'okulnet.edu.tr' ana alan adına bağlı geçerli bir alt alan adı olduğu görülmektedir. Geçerli HTTPS şifrelemesi, doğru kurum sertifikası ve olağan giriş akışı resmi portalda olunduğunu doğrular."
+  },
+  {
+    "id": 8,
+    "category": "website",
+    "title": "OyunEvreni Benzer Harfli Sahte İndirim Mağazası",
+    "is_safe": false,
+    "content": {
+      "url": "https://0yunevreni-magaza.com/indirim",
+      "has_https": true,
+      "page_title": "OyunEvreni Resmi Mağaza - %90 Büyük İndirim!",
+      "description": "Adres çubuğunda HTTPS kilit simgesi bulunuyor. Sayfada tüm oyun paketlerinde yalnızca bugün geçerli %90 indirim olduğu yazıyor ve satın alma öncesi mevcut oyun hesabı parolanın girilmesi isteniyor."
+    },
+    "clue": "HTTPS kilit simgesine aldanma; alan adının başında 'O' harfi yerine sıfır rakamı ('0yunevreni') kullanılmasına dikkat et.",
+    "explanation": "Bu site oltalama amacıyla oluşturulmuş klon bir mağazadır. Bir sitenin HTTPS kilit simgesine sahip olması onun resmi veya güvenilir olduğu anlamına gelmez, yalnızca bağlantının şifreli olduğunu gösterir. Alan adındaki '0' (sıfır) harf hilesi ve gerçekçi olmayan %90 indirim vaadi sitenin sahte olduğunu kanıtlar."
+  },
+  {
+    "id": 9,
+    "category": "website",
+    "title": "BulutDepo Resmi Sunum Önizleme Sayfası",
+    "is_safe": true,
+    "content": {
+      "url": "https://bulutdepo.net/paylasim/bilim-fuari-sunum",
+      "has_https": true,
+      "page_title": "BulutDepo - Güvenli Dosya Önizleme",
+      "description": "Adres çubuğunda geçerli HTTPS sertifikası görünüyor. Sayfada bilim fuarı sunum dosyasının yalnızca salt okunur önizlemesi yer alıyor; belgeyi görüntülemek için hesap parolası veya kart bilgisi talep edilmiyor."
+    },
+    "clue": "Ana alan adının sade ve doğru yazılmış olmasını (bulutdepo.net), HTTPS kullanımını ve gereksiz kişisel bilgi istenmemesini değerlendir.",
+    "explanation": "Bu web sitesi güvenlidir. Sayfa doğrudan resmi 'bulutdepo.net' alan adında barındırılmakta, HTTPS ile şifrelenmekte ve yalnızca beklenen salt okunur dosya önizlemesini sunmaktadır. Şüpheli yönlendirme veya gereksiz şifre girişi formu içermediği için güvenli bir paylaşım bağlantısıdır."
+  },
+  {
+    "id": 10,
+    "category": "password",
+    "title": "Kişisel Bilgi ve Doğum Yılı İçeren Parola",
+    "is_safe": false,
+    "content": {
+      "sample_password": "Ogrenci2010!",
+      "context": "OkulNet öğrenci portalı ve kişisel e-posta hesabında aynı anda kullanılmak üzere belirlenen parola (öğrencinin doğum yılı: 2010)."
+    },
+    "clue": "Yaygın bir sözlük kelimesi ('Ogrenci'), tahmin edilebilir doğum yılı (2010) ve aynı parolanın birden fazla hesapta kullanılmasına dikkat et.",
+    "explanation": "Bu parola zayıftır. Büyük harf ve ünlem işareti içerse bile bilinen bir sözlük kelimesiyle doğum yılının birleşimi, saldırganların sözlük saldırılarıyla saniyeler içinde kırabileceği çok yaygın bir kalıptır. Ayrıca aynı parolayı birden fazla hesapta kullanmak, tek bir veri sızıntısında tüm hesaplarını tehlikeye atar."
+  },
+  {
+    "id": 11,
+    "category": "password",
+    "title": "Klavye Desenli Kısa Parola",
+    "is_safe": false,
+    "content": {
+      "sample_password": "qwerty1234",
+      "context": "OyunEvreni hesabı için kolay hatırlanması amacıyla oluşturulan 10 karakterli parola."
+    },
+    "clue": "Klavyedeki yan yana tuş dizilimine ('qwerty'), ardışık rakamlara ('1234') ve büyük harf ile özel karakter eksikliğine dikkat et.",
+    "explanation": "Bu parola son derece güvensizdir. 'qwerty' ve '1234' gibi klavye dizilimleri, otomatik parola kırma yazılımlarının ilk denediği yaygın listelerin en başında yer alır. Yalnızca küçük harf ve ardışık rakamlardan oluşan böyle bir parola saniyeden kısa sürede ele geçirilebilir."
+  },
+  {
+    "id": 12,
+    "category": "password",
+    "title": "Uzun ve Rastgele Karakter Çeşitli Parola Cümlesi",
+    "is_safe": true,
+    "content": {
+      "sample_password": "Mavi#Kaktus-74!Bulut9",
+      "context": "Yalnızca GüvenBank hesabı için özel olarak oluşturulmuş, 21 karakterli ve iki adımlı doğrulama (2FA) ile desteklenen benzersiz parola."
+    },
+    "clue": "21 karakterlik uzunluğa, birbiriyle ilgisiz kelimelerden oluşmasına ve büyük/küçük harf, rakam ile özel sembol çeşitliliğine dikkat et.",
+    "explanation": "Bu parola oldukça güvenlidir. Uzun olması, tahmin edilmesi zor ilişkisiz kelimeler içermesi ve farklı karakter türlerini (#, -, !, rakamlar, büyük ve küçük harfler) bir arada barındırması kaba kuvvet saldırılarını neredeyse imkansız kılar. Yalnızca tek bir hesaba özel olması ve 2FA ile desteklenmesi en güçlü savunmayı sağlar."
+  }
+]

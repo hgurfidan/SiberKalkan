@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siber Kalkan — Bilim Fuarı Siber Güvenlik Atölyesi</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="kiosk-shell">
+    <!-- Üst Gezinme Çubuğu -->
+    <header class="kiosk-header">
+      <div class="container header-inner">
+        <div class="brand-group">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <span class="brand-title">Siber Kalkan</span>
+        </div>
+
+        <p class="header-context">Bilim Fuarı Siber Güvenlik Farkındalık Standı</p>
+
+        <button type="button" id="btn-header-reset" class="btn btn-ghost btn-sm hidden">
+          Başa Dön
+        </button>
+      </div>
+    </header>
+
+    <main class="kiosk-main">
+      <div class="container">
+
+        <!-- =======================================================
+             EKRAN 1: KARŞILAMA (WELCOME — GÖRSEL SPLIT-HERO)
+             ======================================================= -->
+        <section id="screen-welcome" class="screen is-active" aria-labelledby="welcome-heading">
+          <div class="welcome-hero">
+            <div class="welcome-hero-grid">
+              <!-- Sol Alan: Amaç, Açıklama ve Ad/Takma Ad Başlatma Formu -->
+              <div class="welcome-hero-content">
+                <div>
+                  <p class="hero-kicker">Bilim Fuarı Etkileşimli Siber Güvenlik Atölyesi</p>
+                  <h1 id="welcome-heading" class="hero-title">
+                    Dijital Tuzakları Gerçek Hayattan Önce Burada Yakala
+                  </h1>
+                  <p class="hero-subtitle">
+                    <strong>Siber Kalkan</strong>, günlük hayatta karşılaşabileceğin oltalama (phishing)
+                    e-postalarını, klonlanmış sahte web sitelerini ve zayıf parolaları ayırt etme
+                    becerini geliştiren etkileşimli bir eğitim simülasyonudur. Gerçek hesaplarını
+                    riske atmadan 12 kısa senaryoda reflekslerini test et.
+                  </p>
+                </div>
+
+                <form id="welcome-start-form" class="welcome-start-form" novalidate>
+                  <div class="welcome-input-group">
+                    <label for="participant-name-input" class="welcome-input-label">
+                      Adın veya Takma Adın (Nickname)
+                    </label>
+                    <div class="welcome-input-row">
+                      <input
+                        type="text"
+                        id="participant-name-input"
+                        name="participant_name"
+                        class="welcome-name-input"
+                        placeholder="Örn: Deniz veya SiberTilki"
+                        maxlength="28"
+                        autocomplete="off"
+                        spellcheck="false"
+                        aria-describedby="participant-name-hint participant-name-error"
+                      />
+                      <button type="submit" id="btn-start" class="btn btn-hero-cta btn-xl">
+                        <span>Simülasyona Başla</span>
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M5 12h14" />
+                          <path d="m12 5 7 7-7 7" />
+                        </svg>
+                      </button>
+                    </div>
+                    <p id="participant-name-hint" class="welcome-input-hint">
+                      Gerçek adını paylaşmak zorunda değilsin; fuar standında dilediğin bir takma adla katılabilirsin.
+                    </p>
+                    <p id="participant-name-error" class="welcome-input-error hidden" role="alert"></p>
+                  </div>
+                </form>
+
+                <div id="welcome-stats" class="hero-stats-strip" aria-live="polite">
+                  <span class="hero-stats-label">Canlı Stant Verisi</span>
+                  <span class="hero-stats-sep" aria-hidden="true">·</span>
+                  <span><strong id="stat-participants" class="mono-inline hero-stat-accent">0</strong> katılımcı</span>
+                  <span class="hero-stats-sep" aria-hidden="true">·</span>
+                  <span>Ortalama: <strong id="stat-average" class="mono-inline hero-stat-safe">0</strong> / 100</span>
+                  <span class="hero-stats-sep" aria-hidden="true">·</span>
+                  <span>12 Senaryo</span>
+                </div>
+              </div>
+
+              <!-- Sağ Alan: Tematik Çevrimdışı Siber Kalkan İllüstrasyonu & İpucu Önizlemesi -->
+              <div class="welcome-hero-visual">
+                <div class="hero-artwork-wrap" aria-hidden="true">
+                  <svg class="hero-shield-svg" viewBox="0 0 360 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="shieldFill" x1="180" y1="28" x2="180" y2="216" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#1e3a5f" stop-opacity="0.92" />
+                        <stop offset="100%" stop-color="#0b172c" stop-opacity="0.96" />
+                      </linearGradient>
+                      <linearGradient id="shieldStroke" x1="115" y1="30" x2="245" y2="210" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#38bdf8" />
+                        <stop offset="55%" stop-color="#0ea5e9" />
+                        <stop offset="100%" stop-color="#34d399" />
+                      </linearGradient>
+                    </defs>
+                    <!-- Radar Halkaları -->
+                    <circle cx="180" cy="122" r="96" stroke="#38bdf8" stroke-opacity="0.16" stroke-dasharray="4 6" />
+                    <circle cx="180" cy="122" r="68" stroke="#38bdf8" stroke-opacity="0.22" />
+                    <!-- Bağlantı Çizgileri -->
+                    <path d="M74 86L132 108" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.55" />
+                    <path d="M90 176L138 148" stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.55" />
+                    <path d="M286 124L228 124" stroke="#34d399" stroke-width="1.5" stroke-opacity="0.65" />
+                    <!-- Merkez Siber Kalkan -->
+                    <path d="M180 34L238 58V116C238 162 213 196 180 212C147 196 122 162 122 116V58L180 34Z" fill="url(#shieldFill)" stroke="url(#shieldStroke)" stroke-width="2.4" />
+                    <path d="M180 50L224 68V115C224 152 205 180 180 194C155 180 136 152 136 115V68L180 50Z" stroke="#7dd3fc" stroke-opacity="0.3" stroke-width="1.2" />
+                    <path d="M161 122L174 135L201 106" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                    <!-- Sol Üst: E-posta Zarfı -->
+                    <g transform="translate(34 56)">
+                      <rect x="0" y="0" width="52" height="36" rx="7" fill="#0f2342" stroke="#38bdf8" stroke-width="1.8" />
+                      <path d="M4 6L26 22L48 6" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </g>
+                    <!-- Sol Alt: Tarayıcı Kilidi -->
+                    <g transform="translate(46 146)">
+                      <rect x="6" y="18" width="38" height="30" rx="6" fill="#0f2342" stroke="#38bdf8" stroke-width="1.8" />
+                      <path d="M15 18V12C15 6.5 19.5 2 25 2C30.5 2 35 6.5 35 12V18" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" />
+                      <circle cx="25" cy="31" r="3.2" fill="#38bdf8" />
+                      <path d="M25 34V39" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+                    </g>
+                    <!-- Sağ: Şifreleme Anahtarı -->
+                    <g transform="translate(278 96)">
+                      <circle cx="22" cy="18" r="14" fill="#0d2b2a" stroke="#34d399" stroke-width="1.8" />
+                      <circle cx="22" cy="18" r="5" stroke="#6ee7b7" stroke-width="1.6" />
+                      <path d="M22 32V56M22 44H31M22 52H29" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" />
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="hero-clues-panel">
+                  <div class="hero-clues-title">Simülasyonda Karşılaşacağın Örnek İpuçları</div>
+                  <div class="hero-clue-row">
+                    <div class="hero-clue-meta">
+                      <span class="hero-clue-cat">E-posta</span>
+                      <code class="hero-clue-code">destek@hizlikargo-teslimat.xyz</code>
+                    </div>
+                    <span class="hero-clue-verdict is-danger">Şüpheli alan adı</span>
+                  </div>
+                  <div class="hero-clue-row">
+                    <div class="hero-clue-meta">
+                      <span class="hero-clue-cat">Klon Site</span>
+                      <code class="hero-clue-code">https://guvenb4nk.com/giris</code>
+                    </div>
+                    <span class="hero-clue-verdict is-warn">Harf taklidi</span>
+                  </div>
+                  <div class="hero-clue-row">
+                    <div class="hero-clue-meta">
+                      <span class="hero-clue-cat">Parola</span>
+                      <code class="hero-clue-code">Mavi#Kaktus-74!Bulut</code>
+                    </div>
+                    <span class="hero-clue-verdict is-safe">Güçlü entropi</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alt 3'lü Aşama Şeridi -->
+          <div class="welcome-pillars" aria-label="Atölye aşamaları">
+            <div class="pillar-item card">
+              <div class="pillar-top">
+                <span class="pillar-index">01.</span>
+                <span class="pillar-icon-box is-sky" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+              </div>
+              <h2>Oltalama E-posta Analizi</h2>
+              <p>Gönderici alan adını, aciliyet baskısını ve bağlantıların gerçek hedef URL’sini inceleyerek tuzakları yakala.</p>
+            </div>
+
+            <div class="pillar-item card">
+              <div class="pillar-top">
+                <span class="pillar-index">02.</span>
+                <span class="pillar-icon-box is-amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20" />
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                </span>
+              </div>
+              <h2>Klon Web Sitesi Kontrolü</h2>
+              <p>Adres çubuğundaki karakter taklitlerini, alt alan adı hilelerini ve HTTPS kilit yanılgısını fark et.</p>
+            </div>
+
+            <div class="pillar-item card">
+              <div class="pillar-top">
+                <span class="pillar-index">03.</span>
+                <span class="pillar-icon-box is-emerald" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4" />
+                  </svg>
+                </span>
+              </div>
+              <h2>Parola Laboratuvarı ve Rozet</h2>
+              <p>12 senaryonun sonunda kendi deneme parolanın kırılma süresini anlık ölç ve kişisel farkındalık rozetini al.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             EKRAN 2: SİMÜLASYON (SCENARIO ANALYSIS)
+             ======================================================= -->
+        <section id="screen-simulation" class="screen" aria-labelledby="sim-title">
+          <!-- Üst İlerleme Alanı -->
+          <div class="sim-top-bar">
+            <div class="sim-meta">
+              <div class="sim-meta-left">
+                <span id="sim-participant-name" class="sim-participant hidden"></span>
+                <span id="sim-participant-sep" class="meta-sep hidden" aria-hidden="true">·</span>
+                <span id="sim-progress-text" class="sim-counter">Soru 1 / 12</span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span id="sim-category-label" class="sim-category">Oltalama E-posta Analizi</span>
+              </div>
+              <button type="button" id="btn-toggle-sound" class="btn-sound-toggle" aria-pressed="true">
+                Ses: Açık
+              </button>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8" id="sim-progress-bar">
+              <div id="sim-progress-fill" class="progress-fill" style="width: 8%;"></div>
+            </div>
+          </div>
+
+          <!-- Senaryo Kartı -->
+          <article class="card scenario-card">
+            <!-- Panik Modu Zaman Baskısı Sayacı (Son 3 Soruda Açılır) -->
+            <div id="panic-timer-bar" class="panic-timer hidden" role="timer" aria-live="off">
+              <div class="panic-timer-head">
+                <span class="panic-timer-label">⏱️ Panik Modu: Hızlı Karar Ver!</span>
+                <strong id="panic-timer-seconds" class="panic-timer-seconds">15 sn</strong>
+              </div>
+              <div class="panic-progress-track" aria-hidden="true">
+                <div id="panic-timer-fill" class="panic-progress-fill" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <div class="scenario-header">
+              <h2 id="sim-title" class="scenario-title">Senaryo yükleniyor...</h2>
+              <button type="button" id="btn-toggle-clue" class="btn btn-subtle btn-sm">
+                İpucu Göster
+              </button>
+            </div>
+
+            <div id="sim-clue-box" class="clue-box hidden" role="note">
+              <strong class="clue-label">Kritik İpucu:</strong>
+              <span id="sim-clue-text"></span>
+            </div>
+
+            <!-- 2A: E-POSTA İSTEMCİSİ GÖRÜNÜMÜ -->
+            <div id="stage-email" class="stage-panel hidden">
+              <div class="email-client">
+                <div class="email-toolbar">
+                  <span class="toolbar-title">Gelen Kutusu — Mesaj İnceleme</span>
+                  <span class="toolbar-hint">Bağlantının üzerine gelerek gerçek hedefi gör</span>
+                </div>
+
+                <div class="email-headers">
+                  <div class="email-header-row">
+                    <span class="field-label">Kimden:</span>
+                    <code id="email-sender" class="mono-box"></code>
+                  </div>
+                  <div class="email-header-row">
+                    <span class="field-label">Konu:</span>
+                    <strong id="email-subject" class="email-subject-text"></strong>
+                  </div>
+                </div>
+
+                <div id="email-body" class="email-body"></div>
+
+                <div class="email-link-area">
+                  <button type="button" id="email-link-btn" class="email-cta-mock">
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                    <span id="email-link-text">Bağlantıyı İncele</span>
+                  </button>
+
+                  <div id="email-url-preview" class="url-status-bar" aria-live="polite">
+                    <span class="url-status-label">Gerçek Hedef URL:</span>
+                    <code id="email-actual-url" class="url-status-value">Bağlantının üzerine gelin veya dokunun...</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2B: WEB TARAYICI VE GİRİŞ EKRANI ÖNİZLEMESİ -->
+            <div id="stage-website" class="stage-panel hidden">
+              <div class="browser-window">
+                <div class="browser-topbar">
+                  <div class="browser-controls" aria-hidden="true">
+                    <span class="win-dot"></span>
+                    <span class="win-dot"></span>
+                    <span class="win-dot"></span>
+                  </div>
+                  <div id="web-tab-title" class="browser-tab">Web Sayfası</div>
+                </div>
+
+                <div class="browser-address-row">
+                  <div id="web-https-indicator" class="https-indicator is-secure">
+                    <svg id="web-lock-icon" class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                    <span id="web-https-text">HTTPS</span>
+                  </div>
+                  <code id="web-url" class="browser-url-text"></code>
+                </div>
+
+                <div class="browser-viewport">
+                  <div class="webpage-preview-info">
+                    <h3 id="web-page-title" class="webpage-title"></h3>
+                    <p id="web-description" class="webpage-desc"></p>
+                  </div>
+
+                  <div class="mock-portal-box" aria-hidden="true">
+                    <div class="mock-portal-heading">Sayfa Form Önizlemesi (Etkileşimsiz)</div>
+                    <div class="mock-input-row">Kullanıcı Adı / Öğrenci No</div>
+                    <div class="mock-input-row">••••••••••</div>
+                    <div class="mock-submit-bar">Devam Et</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2C: PAROLA DEĞERLENDİRME KARTI -->
+            <div id="stage-password" class="stage-panel hidden">
+              <div class="password-stage-card">
+                <div class="password-display-box">
+                  <span class="password-display-label">İncelenen Parola</span>
+                  <code id="pwd-sample" class="password-sample-code"></code>
+                </div>
+
+                <div class="password-context-box">
+                  <span class="field-label">Kullanım Bağlamı</span>
+                  <p id="pwd-context" class="password-context-text"></p>
+                </div>
+
+                <div id="pwd-facts" class="password-facts-row" aria-label="Biçimsel özellikler"></div>
+              </div>
+            </div>
+
+            <!-- KARAR BUTONLARI -->
+            <div class="decision-actions">
+              <button type="button" id="btn-choice-safe" class="btn btn-safe btn-lg">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span>Güvenli</span>
+              </button>
+
+              <button type="button" id="btn-choice-unsafe" class="btn btn-danger btn-lg">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                  <line x1="12" y1="9" x2="12" y2="13" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                <span id="btn-choice-unsafe-label">Şüpheli / Zayıf</span>
+              </button>
+            </div>
+
+            <!-- AÇIKLAMA KUTUSU (SEÇİMDEN SONRA AÇILIR) -->
+            <div id="sim-feedback" class="feedback-box hidden" role="status" aria-live="polite">
+              <div class="feedback-head">
+                <strong id="feedback-status" class="feedback-status-title"></strong>
+                <span id="feedback-verdict" class="feedback-verdict-text"></span>
+              </div>
+              <p id="feedback-explanation" class="feedback-explanation"></p>
+              <p class="feedback-clue-line">
+                <strong>Dikkat Edilmesi Gereken İpucu:</strong>
+                <span id="feedback-clue"></span>
+              </p>
+              <div class="feedback-footer">
+                <button type="button" id="btn-next" class="btn btn-primary btn-lg">
+                  <span id="btn-next-label">Sonraki Soru</span>
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- =======================================================
+             EKRAN 3: ETKİLEŞİMLİ PAROLA LABORATUVARI
+             ======================================================= -->
+        <section id="screen-password-lab" class="screen" aria-labelledby="lab-heading">
+          <div class="card lab-card">
+            <p class="eyebrow">Uygulamalı Mini Deney</p>
+            <h1 id="lab-heading" class="section-title">Etkileşimli Parola Laboratuvarı</h1>
+            <p class="section-subtitle">
+              Raporunu görmeden önce kendi deneme parolanı yaz. Yazdığın metin sunucuya gönderilmez;
+              güç düzeyi, eksikler ve tahmini kırılma süresi anlık olarak tarayıcıda hesaplanır.
+            </p>
+
+            <div class="lab-input-group">
+              <label for="lab-password-input" class="field-label">Deneme Parolanı Yaz</label>
+              <div class="lab-input-wrap">
+                <input
+                  type="text"
+                  id="lab-password-input"
+                  class="lab-input"
+                  placeholder="Örn: Mavi#Kaktus-74!Bulut"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button type="button" id="lab-toggle-visibility" class="btn btn-subtle btn-sm">
+                  Gizle
+                </button>
+              </div>
+            </div>
+
+            <div class="lab-meter-panel">
+              <div class="lab-meter-head">
+                <div>
+                  <span class="meta-label">Parola Gücü:</span>
+                  <strong id="lab-strength-label" class="strength-label">Henüz girilmedi</strong>
+                </div>
+                <div class="crack-time-box">
+                  <span class="meta-label">Tahmini Kırılma Süresi:</span>
+                  <strong id="lab-crack-time" class="mono-inline">—</strong>
+                </div>
+              </div>
+              <div class="strength-track" aria-hidden="true">
+                <div id="lab-strength-fill" class="strength-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="lab-grid">
+              <div class="lab-checklist-box">
+                <h2 class="sub-heading">Güvenlik Kriterleri</h2>
+                <ul id="lab-checklist" class="lab-checklist">
+                  <li data-rule="length">En az 12 karakter uzunluk</li>
+                  <li data-rule="upper">En az bir büyük harf (A-Z)</li>
+                  <li data-rule="lower">En az bir küçük harf (a-z)</li>
+                  <li data-rule="digit">En az bir rakam (0-9)</li>
+                  <li data-rule="symbol">En az bir özel sembol (!@#$% vb.)</li>
+                  <li data-rule="pattern">Yaygın desen içermemesi (1234, qwerty vb.)</li>
+                </ul>
+              </div>
+
+              <div class="lab-tips-box">
+                <h2 class="sub-heading">Anlık İyileştirme Önerileri</h2>
+                <ul id="lab-feedback-list" class="lab-feedback-list">
+                  <li>Analizi görmek için yukarıya bir deneme parolası yaz.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="lab-actions">
+              <button type="button" id="btn-finish-lab" class="btn btn-primary btn-xl">
+                <span>Raporumu Gör</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             EKRAN 4: SONUÇ RAPORU (FINAL REPORT)
+             ======================================================= -->
+        <section id="screen-report" class="screen" aria-labelledby="report-heading">
+          <div class="card report-card">
+            <div class="report-hero">
+              <div class="report-badge-area">
+                <div class="report-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="6" />
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                  </svg>
+                </div>
+                <div>
+                  <p id="report-participant-eyebrow" class="eyebrow">Farkındalık Raporun Hazır</p>
+                  <h1 id="report-heading" class="report-title">Siber Dedektif</h1>
+                  <p id="report-summary-line" class="report-summary-line">
+                    12 senaryodan 10 tanesini doğru analiz ettin.
+                  </p>
+                </div>
+              </div>
+
+              <div class="report-score-box">
+                <span class="meta-label">Toplam Puan</span>
+                <div class="score-readout">
+                  <strong id="report-score">0</strong>
+                  <span>/ 100</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 Kategori Başarı Çubukları -->
+            <div class="report-categories">
+              <h2 class="sub-heading">Kategori Bazlı Performans</h2>
+
+              <div class="category-bar-item">
+                <div class="category-bar-head">
+                  <span>Oltalama E-posta Analizi</span>
+                  <strong id="report-email-text" class="mono-inline">0 / 5 (%0)</strong>
+                </div>
+                <div class="progress-track">
+                  <div id="report-email-bar" class="progress-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="category-bar-item">
+                <div class="category-bar-head">
+                  <span>Sahte / Klon Web Sitesi Kontrolü</span>
+                  <strong id="report-website-text" class="mono-inline">0 / 4 (%0)</strong>
+                </div>
+                <div class="progress-track">
+                  <div id="report-website-bar" class="progress-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="category-bar-item">
+                <div class="category-bar-head">
+                  <span>Parola Güvenliği Değerlendirmesi</span>
+                  <strong id="report-password-text" class="mono-inline">0 / 3 (%0)</strong>
+                </div>
+                <div class="progress-track">
+                  <div id="report-password-bar" class="progress-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kişisel Gelişim Önerisi -->
+            <div class="report-advice-box">
+              <h2 class="sub-heading">Kişisel Gelişim Önerisi</h2>
+              <p id="report-advice" class="report-advice-text"></p>
+            </div>
+
+            <!-- Güncel Fuar Stant İstatistiği -->
+            <div class="stats-strip">
+              <span class="stats-label">Güncel Stant İstatistiği</span>
+              <span class="stats-divider" aria-hidden="true">·</span>
+              <span class="stats-value">
+                Toplam <strong id="report-stat-participants">0</strong> katılımcı ·
+                Stant ortalaması: <strong id="report-stat-average">0</strong> / 100
+              </span>
+            </div>
+
+            <div class="report-actions">
+              <button type="button" id="btn-restart-visitor" class="btn btn-primary btn-xl">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                <span>Yeni Ziyaretçi (Başa Dön)</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Zararsız "Hacklendiniz" Simülasyonu Overlay -->
+  <div
+    id="hacked-overlay"
+    class="hacked-overlay hidden"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="hacked-overlay-title"
+    aria-describedby="hacked-overlay-desc"
+  >
+    <div class="hacked-terminal">
+      <div class="hacked-terminal-bar">
+        <span class="hacked-terminal-tag">SIMULATION_ALERT // PHISHING_TRAP</span>
+        <span class="hacked-terminal-status">EĞİTİM MODU</span>
+      </div>
+      <div class="hacked-terminal-body">
+        <h2 id="hacked-overlay-title" class="hacked-title">
+          ⚠️ SİMÜLASYON UYARISI: OLTALAMA TUZAĞINA DÜŞTÜNÜZ!
+        </h2>
+        <p id="hacked-overlay-desc" class="hacked-desc">
+          Gerçek bir saldırıda şifreniz veya kişisel bilgileriniz şu an saldırgana iletilmiş olacaktı.
+          Korkmayın, bu sadece bir eğitim simülasyonudur.
+        </p>
+        <div class="hacked-actions">
+          <button type="button" id="btn-close-hacked-overlay" class="btn btn-danger btn-lg">
+            Analizi Gör
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
